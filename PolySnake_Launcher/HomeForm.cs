@@ -8,7 +8,7 @@ namespace PolySnake_Launcher
 {
     public partial class HomeForm : Form
     {
-        // Soft dark grey palette — matches Form1
+        // Soft dark grey palette
         private readonly Color darkBg     = Color.FromArgb(45, 45, 48);
         private readonly Color accentBtn  = Color.FromArgb(63, 63, 70);   // slightly lighter grey for buttons
         private readonly Color borderCol  = Color.FromArgb(85, 85, 85);   // subtle border

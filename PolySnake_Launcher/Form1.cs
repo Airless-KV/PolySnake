@@ -154,9 +154,9 @@ namespace PolySnake_Launcher
 
         public class GameSettings
         {
-            public string MapMode { get; set; } = "TM1_MainTestScene";
+            public string MapMode { get; set; } = "Sphere";
             public float MapSize { get; set; }
-            public string GameMode { get; set; } = "Time Limit";
+            public string GameMode { get; set; } = "Survival";
             public float TimeLimitSeconds { get; set; }
             public int TargetSize { get; set; }
             public bool IsEndurance { get; set; }
@@ -175,12 +175,12 @@ namespace PolySnake_Launcher
 
                 GameSettings settings = new GameSettings
                 {
-                    MapMode = comboMapType.SelectedItem?.ToString() ?? "TM1_MainTestScene",
+                    MapMode = comboMapType.SelectedItem?.ToString() ?? "Sphere",
                     MapSize = parsedMapSize,
                     GameMode = selectedMode,
                     TimeLimitSeconds = float.TryParse(txtTimeLimit.Text, out float timeLimit) ? timeLimit : 120.0f,
                     TargetSize = int.TryParse(txtTargetSize.Text, out int targetSize) ? targetSize : 50,
-                    IsEndurance = (selectedMode == "Endurance"),
+                    IsEndurance = (selectedMode == "Survival"),
                     TimeOfDay = comboTimeOfDay.SelectedItem?.ToString() ?? "Day",
                     PlayerSpeed = trackPlayerSpeed.Value,
                     Difficulty = comboDifficulty.SelectedItem?.ToString() ?? "Normal"
@@ -191,7 +191,7 @@ namespace PolySnake_Launcher
                 string filePath = Path.Combine(docsPath, "SnakeGameSettings.json");
                 File.WriteAllText(filePath, jsonString);
 
-                string gamePath = @"..\..\..\..\PolySnake_Game\Build\PolySnake.exe";
+                string gamePath = @"C:\Users\Kahrd\PolySnake\PolySnake_Game\PolySnake_Build\PolySnake.exe";
                 if (File.Exists(gamePath))
                 {
                     Process.Start(gamePath);

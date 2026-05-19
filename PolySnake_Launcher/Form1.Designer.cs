@@ -98,7 +98,7 @@
             // 
             comboMapType.DropDownStyle = ComboBoxStyle.DropDownList;
             comboMapType.FormattingEnabled = true;
-            comboMapType.Items.AddRange(new object[] { "TM1_MainTestScene", "TM2_FlatTestScene", "TM3_SphereTestScene", "TM4_CubeTestScene" });
+            comboMapType.Items.AddRange(new object[] { "Sphere", "Cube", "Capsule", "TM1_MainTestScene" });
             comboMapType.Location = new Point(149, 139);
             comboMapType.Margin = new Padding(3, 4, 3, 4);
             comboMapType.Name = "comboMapType";
@@ -112,14 +112,14 @@
             lblMapSize.Name = "lblMapSize";
             lblMapSize.Size = new Size(93, 20);
             lblMapSize.TabIndex = 2;
-            lblMapSize.Text = "Map Size: 35";
+            lblMapSize.Text = "Map Size: 25";
             // 
             // trackMapSize
             // 
             trackMapSize.Location = new Point(149, 196);
             trackMapSize.Margin = new Padding(3, 4, 3, 4);
             trackMapSize.Maximum = 50;
-            trackMapSize.Minimum = 25;
+            trackMapSize.Minimum = 5;
             trackMapSize.Name = "trackMapSize";
             trackMapSize.Size = new Size(171, 56);
             trackMapSize.TabIndex = 3;
@@ -159,7 +159,7 @@
             // 
             comboGameMode.DropDownStyle = ComboBoxStyle.DropDownList;
             comboGameMode.FormattingEnabled = true;
-            comboGameMode.Items.AddRange(new object[] { "Time Limit", "Target Size", "Endurance" });
+            comboGameMode.Items.AddRange(new object[] { "Survival", "Time Trial", "Goal Size" });
             comboGameMode.Location = new Point(149, 303);
             comboGameMode.Margin = new Padding(3, 4, 3, 4);
             comboGameMode.Name = "comboGameMode";
