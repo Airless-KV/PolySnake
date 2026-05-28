@@ -18,8 +18,23 @@ MonoBehaviour:
   m_PlatformId: 4e3c793746204150860bf175a9a41a05
   m_PlatformBuildProfile:
     rid: 6209881580137087037
-  m_OverrideGlobalSceneList: 0
-  m_Scenes: []
+  m_OverrideGlobalSceneList: 1
+  m_Scenes:
+  - m_enabled: 1
+    m_path: Assets/Scenes/TM1_MainTestScene.unity
+    m_guid: 99c9720ab356a0642a771bea13969a05
+  - m_enabled: 1
+    m_path: Assets/Scenes/TM2_FlatTestScene.unity
+    m_guid: 556a23b8468c9db4dbb7e47b4ce11112
+  - m_enabled: 1
+    m_path: Assets/Scenes/Sphere.unity
+    m_guid: e4dc5d0876a7c384a91444e434572c5d
+  - m_enabled: 1
+    m_path: Assets/Scenes/Cube.unity
+    m_guid: 1dc232427fcf92d478e0769d9e9dfa35
+  - m_enabled: 1
+    m_path: Assets/Scenes/Capsule.unity
+    m_guid: 745e54d55920fb64682e446ec974d7df
   m_HasScriptingDefines: 0
   m_ScriptingDefines: []
   m_PlayerSettingsYaml:

@@ -56,7 +56,7 @@ public static class MainGameBootManager
             GameSettings loadedSettings = JsonUtility.FromJson<GameSettings>(jsonText);
 
             CurrentMapName = loadedSettings.MapMode;
-            CurrentMapSize = Mathf.Clamp(loadedSettings.MapSize, 25f, 50f);
+            CurrentMapSize = Mathf.Clamp(loadedSettings.MapSize, 5f, 50f);
             CurrentGameMode = loadedSettings.GameMode;
             TimeLimit = loadedSettings.TimeLimitSeconds;
             TargetSize = loadedSettings.TargetSize;

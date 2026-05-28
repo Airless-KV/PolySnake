@@ -16,6 +16,7 @@ namespace PolySnake_Launcher
         public HomeForm()
         {
             InitializeComponent();
+            CustomFontManager.ApplyToControl(this);
             ApplyDarkTheme();
             LoadBackgroundImage();
             
@@ -116,7 +117,7 @@ namespace PolySnake_Launcher
         private void BtnCredits_Click(object? sender, EventArgs e)
         {
             MessageBox.Show(
-                "PolySnake\n\nDeveloped by the Airless-KV Team.\n\nThanks for playing!",
+                "PolySnake\n\nDeveloped by the BSCS-1B ITEC-103 Group-6  \n\n Sebastian Kahrd Viriña\n Asher Kalaw\n Jona Lugod\n John Eymard Ricafort\n\nThanks for playing!",
                 "Credits",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.None);
@@ -133,6 +134,7 @@ namespace PolySnake_Launcher
 
         private void lblSubtitle_Click(object sender, EventArgs e)
         {
+
         }
     }
 }

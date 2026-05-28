@@ -31,9 +31,9 @@
 /PolySnake_Game/.consulo/
 
 # Project files
-*.csproj
-*.unityproj
-*.sln
+/PolySnake_Game/*.csproj
+/PolySnake_Game/*.unityproj
+/PolySnake_Game/*.sln
 *.suo
 *.tmp
 *.user

@@ -95,9 +95,9 @@ namespace PolySnake_Launcher
             pnlVideo.Controls.Add(lblFrameRate);
             pnlVideo.Controls.Add(comboFrameRate);
             pnlVideo.Controls.Add(chkFullscreen);
-            pnlVideo.Location = new Point(120, 160);
+            pnlVideo.Location = new Point(280, 160);
             pnlVideo.Name = "pnlVideo";
-            pnlVideo.Size = new Size(480, 360);
+            pnlVideo.Size = new Size(300, 360);
             pnlVideo.TabIndex = 1;
             // 
             // lblVideoHeader
@@ -106,7 +106,7 @@ namespace PolySnake_Launcher
             lblVideoHeader.ForeColor = Color.FromArgb(0, 122, 204);
             lblVideoHeader.Location = new Point(20, 20);
             lblVideoHeader.Name = "lblVideoHeader";
-            lblVideoHeader.Size = new Size(440, 40);
+            lblVideoHeader.Size = new Size(260, 40);
             lblVideoHeader.TabIndex = 0;
             lblVideoHeader.Text = "Display / Video";
             // 
@@ -116,7 +116,7 @@ namespace PolySnake_Launcher
             lblResolution.ForeColor = Color.White;
             lblResolution.Location = new Point(20, 90);
             lblResolution.Name = "lblResolution";
-            lblResolution.Size = new Size(440, 25);
+            lblResolution.Size = new Size(260, 25);
             lblResolution.TabIndex = 1;
             lblResolution.Text = "Resolution";
             // 
@@ -128,7 +128,7 @@ namespace PolySnake_Launcher
             comboResolution.Items.AddRange(new object[] { "1920x1080", "1280x720", "2560x1440", "1600x900", "1024x768" });
             comboResolution.Location = new Point(20, 125);
             comboResolution.Name = "comboResolution";
-            comboResolution.Size = new Size(400, 31);
+            comboResolution.Size = new Size(200, 31);
             comboResolution.TabIndex = 2;
             // 
             // lblFrameRate
@@ -137,7 +137,7 @@ namespace PolySnake_Launcher
             lblFrameRate.ForeColor = Color.White;
             lblFrameRate.Location = new Point(20, 190);
             lblFrameRate.Name = "lblFrameRate";
-            lblFrameRate.Size = new Size(440, 25);
+            lblFrameRate.Size = new Size(260, 25);
             lblFrameRate.TabIndex = 3;
             lblFrameRate.Text = "Frame Rate Limit";
             // 
@@ -149,7 +149,7 @@ namespace PolySnake_Launcher
             comboFrameRate.Items.AddRange(new object[] { "30 FPS", "60 FPS", "120 FPS", "144 FPS", "Unlimited" });
             comboFrameRate.Location = new Point(20, 225);
             comboFrameRate.Name = "comboFrameRate";
-            comboFrameRate.Size = new Size(400, 31);
+            comboFrameRate.Size = new Size(200, 31);
             comboFrameRate.TabIndex = 4;
             // 
             // chkFullscreen
@@ -178,9 +178,9 @@ namespace PolySnake_Launcher
             pnlAudio.Controls.Add(lblSFXVol);
             pnlAudio.Controls.Add(trackSFXVol);
             pnlAudio.Controls.Add(lblSFXVolVal);
-            pnlAudio.Location = new Point(680, 160);
+            pnlAudio.Location = new Point(700, 160);
             pnlAudio.Name = "pnlAudio";
-            pnlAudio.Size = new Size(480, 360);
+            pnlAudio.Size = new Size(300, 360);
             pnlAudio.TabIndex = 2;
             // 
             // lblAudioHeader
@@ -189,7 +189,7 @@ namespace PolySnake_Launcher
             lblAudioHeader.ForeColor = Color.FromArgb(0, 122, 204);
             lblAudioHeader.Location = new Point(20, 20);
             lblAudioHeader.Name = "lblAudioHeader";
-            lblAudioHeader.Size = new Size(440, 40);
+            lblAudioHeader.Size = new Size(260, 40);
             lblAudioHeader.TabIndex = 0;
             lblAudioHeader.Text = "Audio / Volume";
             // 
@@ -208,7 +208,7 @@ namespace PolySnake_Launcher
             trackMasterVol.Location = new Point(20, 110);
             trackMasterVol.Maximum = 100;
             trackMasterVol.Name = "trackMasterVol";
-            trackMasterVol.Size = new Size(360, 56);
+            trackMasterVol.Size = new Size(200, 56);
             trackMasterVol.TabIndex = 2;
             trackMasterVol.TickStyle = TickStyle.None;
             // 
@@ -216,9 +216,9 @@ namespace PolySnake_Launcher
             // 
             lblMasterVolVal.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
             lblMasterVolVal.ForeColor = Color.White;
-            lblMasterVolVal.Location = new Point(390, 110);
+            lblMasterVolVal.Location = new Point(230, 110);
             lblMasterVolVal.Name = "lblMasterVolVal";
-            lblMasterVolVal.Size = new Size(70, 25);
+            lblMasterVolVal.Size = new Size(50, 25);
             lblMasterVolVal.TabIndex = 3;
             lblMasterVolVal.Text = "100%";
             lblMasterVolVal.TextAlign = ContentAlignment.MiddleRight;
@@ -238,7 +238,7 @@ namespace PolySnake_Launcher
             trackMusicVol.Location = new Point(20, 200);
             trackMusicVol.Maximum = 100;
             trackMusicVol.Name = "trackMusicVol";
-            trackMusicVol.Size = new Size(360, 56);
+            trackMusicVol.Size = new Size(200, 56);
             trackMusicVol.TabIndex = 5;
             trackMusicVol.TickStyle = TickStyle.None;
             // 
@@ -246,9 +246,9 @@ namespace PolySnake_Launcher
             // 
             lblMusicVolVal.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
             lblMusicVolVal.ForeColor = Color.White;
-            lblMusicVolVal.Location = new Point(390, 200);
+            lblMusicVolVal.Location = new Point(230, 200);
             lblMusicVolVal.Name = "lblMusicVolVal";
-            lblMusicVolVal.Size = new Size(70, 25);
+            lblMusicVolVal.Size = new Size(50, 25);
             lblMusicVolVal.TabIndex = 6;
             lblMusicVolVal.Text = "80%";
             lblMusicVolVal.TextAlign = ContentAlignment.MiddleRight;
@@ -268,7 +268,7 @@ namespace PolySnake_Launcher
             trackSFXVol.Location = new Point(20, 290);
             trackSFXVol.Maximum = 100;
             trackSFXVol.Name = "trackSFXVol";
-            trackSFXVol.Size = new Size(360, 56);
+            trackSFXVol.Size = new Size(200, 56);
             trackSFXVol.TabIndex = 8;
             trackSFXVol.TickStyle = TickStyle.None;
             // 
@@ -276,9 +276,9 @@ namespace PolySnake_Launcher
             // 
             lblSFXVolVal.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
             lblSFXVolVal.ForeColor = Color.White;
-            lblSFXVolVal.Location = new Point(390, 290);
+            lblSFXVolVal.Location = new Point(230, 290);
             lblSFXVolVal.Name = "lblSFXVolVal";
-            lblSFXVolVal.Size = new Size(70, 25);
+            lblSFXVolVal.Size = new Size(50, 25);
             lblSFXVolVal.TabIndex = 9;
             lblSFXVolVal.Text = "80%";
             lblSFXVolVal.TextAlign = ContentAlignment.MiddleRight;
@@ -315,7 +315,7 @@ namespace PolySnake_Launcher
             // SettingsForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
-            AutoScaleMode = AutoScaleMode.Font;
+            AutoScaleMode = AutoScaleMode.None;
             BackColor = Color.FromArgb(45, 45, 48);
             ClientSize = new Size(1280, 720);
             Controls.Add(btnCancel);

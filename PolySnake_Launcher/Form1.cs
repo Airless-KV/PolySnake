@@ -13,6 +13,7 @@ namespace PolySnake_Launcher
         public Form1()
         {
             InitializeComponent();
+            CustomFontManager.ApplyToControl(this);
             
             // ESC key closes settings and goes back (no title bar since window is borderless)
             this.KeyPreview = true;
@@ -23,17 +24,69 @@ namespace PolySnake_Launcher
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            ApplyDarkMode(this);
-
             comboMapType.SelectedIndex = 0; // Default to TM1_MainTestScene
             comboGameMode.SelectedIndex = 0; // Default to Time Limit
             comboTimeOfDay.SelectedIndex = 0; // Default to Day
             comboDifficulty.SelectedIndex = 1; // Default to Normal
 
+            comboMapType.SelectedIndexChanged += UpdatePreviewImage;
+            comboTimeOfDay.SelectedIndexChanged += UpdatePreviewImage;
+
+            // Trigger initial preview loading
+            UpdatePreviewImage(null, EventArgs.Empty);
+
             // Start listening for game results!
             resultsTimer.Interval = 1000; // Check every 1 second
             resultsTimer.Tick += ResultsTimer_Tick;
             resultsTimer.Start();
+        }
+
+        private void UpdatePreviewImage(object? sender, EventArgs e)
+        {
+            try
+            {
+                string? mapType = comboMapType.SelectedItem?.ToString();
+                string? timeOfDay = comboTimeOfDay.SelectedItem?.ToString() ?? "Day";
+
+                if (string.IsNullOrEmpty(mapType)) return;
+
+                string fileName;
+                if (mapType == "TM1_MainTestScene")
+                {
+                    fileName = "TM1.png";
+                }
+                else
+                {
+                    fileName = $"{timeOfDay}{mapType}.png";
+                }
+                string assetsPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Assets", fileName);
+
+                if (File.Exists(assetsPath))
+                {
+                    if (picPreview.Image != null)
+                    {
+                        var oldImage = picPreview.Image;
+                        picPreview.Image = null;
+                        oldImage.Dispose();
+                    }
+
+                    using (FileStream fs = new FileStream(assetsPath, FileMode.Open, FileAccess.Read))
+                    {
+                        using (Image tempImg = Image.FromStream(fs))
+                        {
+                            picPreview.Image = new Bitmap(tempImg);
+                        }
+                    }
+                }
+                else
+                {
+                    picPreview.Image = null;
+                }
+            }
+            catch
+            {
+                picPreview.Image = null;
+            }
         }
 
         private void ResultsTimer_Tick(object? sender, EventArgs e)
@@ -70,28 +123,7 @@ namespace PolySnake_Launcher
             public string? Reason { get; set; }
         }
 
-        private void ApplyDarkMode(Control control)
-        {
-            // Soft dark grey — VS Code style
-            control.BackColor = System.Drawing.Color.FromArgb(45, 45, 48);
-            control.ForeColor = System.Drawing.Color.White;
 
-            foreach (Control child in control.Controls)
-            {
-                ApplyDarkMode(child);
-
-                if (child is Button btn)
-                {
-                    btn.FlatStyle = FlatStyle.Flat;
-                    btn.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(85, 85, 85);
-                }
-
-                if (child is Label sep && sep.Name.StartsWith("sep"))
-                {
-                    sep.BackColor = System.Drawing.Color.FromArgb(85, 85, 85);
-                }
-            }
-        }
 
         private void comboGameMode_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -104,12 +136,12 @@ namespace PolySnake_Launcher
             string? selectedMode = comboGameMode.SelectedItem?.ToString();
 
             // Show only what's relevant for the selected game mode
-            if (selectedMode == "Time Limit")
+            if (selectedMode == "Time Trial")
             {
                 lblTimeLimit.Visible = true;
                 txtTimeLimit.Visible = true;
             }
-            else if (selectedMode == "Target Size")
+            else if (selectedMode == "Goal Size")
             {
                 lblTargetSize.Visible = true;
                 txtTargetSize.Visible = true;
@@ -171,15 +203,20 @@ namespace PolySnake_Launcher
             {
                 float parsedMapSize = trackMapSize.Value;
 
-                string selectedMode = comboGameMode.SelectedItem?.ToString() ?? "Time Limit";
+                string selectedMode = comboGameMode.SelectedItem?.ToString() ?? "Survival";
+                string mappedMode = selectedMode;
+                if (selectedMode == "Time Trial")
+                    mappedMode = "Time Limit";
+                else if (selectedMode == "Goal Size")
+                    mappedMode = "Target Size";
 
                 GameSettings settings = new GameSettings
                 {
                     MapMode = comboMapType.SelectedItem?.ToString() ?? "Sphere",
                     MapSize = parsedMapSize,
-                    GameMode = selectedMode,
-                    TimeLimitSeconds = float.TryParse(txtTimeLimit.Text, out float timeLimit) ? timeLimit : 120.0f,
-                    TargetSize = int.TryParse(txtTargetSize.Text, out int targetSize) ? targetSize : 50,
+                    GameMode = mappedMode,
+                    TimeLimitSeconds = Math.Clamp(float.TryParse(txtTimeLimit.Text, out float timeLimit) ? timeLimit : 120f, 0.1f, 5940f),
+                    TargetSize = Math.Clamp(int.TryParse(txtTargetSize.Text, out int targetSize) ? targetSize : 50, 1, 999),
                     IsEndurance = (selectedMode == "Survival"),
                     TimeOfDay = comboTimeOfDay.SelectedItem?.ToString() ?? "Day",
                     PlayerSpeed = trackPlayerSpeed.Value,

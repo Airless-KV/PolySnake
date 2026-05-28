@@ -1224,7 +1224,7 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 64
-  geometryCenter: {fileID: 1425795817}
+  geometryCenter: {fileID: 0}
   orbitRadius: 200
   flatMapSize: {x: 23, y: 23}
   flatSkyHeight: 50

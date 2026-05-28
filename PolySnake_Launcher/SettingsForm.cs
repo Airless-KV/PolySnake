@@ -9,6 +9,7 @@ namespace PolySnake_Launcher
         public SettingsForm()
         {
             InitializeComponent();
+            CustomFontManager.ApplyToControl(this);
             ApplyHoverStyles();
             LoadCurrentSettings();
 

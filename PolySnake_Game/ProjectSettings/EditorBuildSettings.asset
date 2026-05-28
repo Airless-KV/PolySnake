@@ -8,7 +8,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/TM1_MainTestScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
-  - enabled: 0
+  - enabled: 1
     path: Assets/Scenes/TM2_FlatTestScene.unity
     guid: 556a23b8468c9db4dbb7e47b4ce11112
   - enabled: 1
