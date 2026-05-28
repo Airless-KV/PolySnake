@@ -5,7 +5,10 @@
 ### *"Snake... but in 360 degrees. Defy gravity, crawl across spherical planets, and test your spatial awareness on the surfaces of 3D polyhedrons."*
 
 ---
+## 📄 Documentation
+[![View Documentation](https://img.shields.io/badge/View_Documentation-4285F4?style=for-the-badge&logo=googledocs&logoColor=white)](https://docs.google.com/document/d/1y-mfovxqRBi0r5s6ByUMUVMehmCA9uta/edit?usp=sharing)
 
+---
 ## 🎮 About The Game
 Take the addictive gameplay of the classic arcade hit, throw out the 2D flat grid, and wrap it around massive 3D structures. In **PolySnake**, gravity is relative and the world is your playground. Whether you are slithering across the curvature of a planetary sphere or rounding the sharp corners of a monolithic cube, every move requires calculation.
 
