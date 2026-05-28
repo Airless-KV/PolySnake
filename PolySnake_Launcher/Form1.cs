@@ -6,8 +6,14 @@ using System.Text.Json;
 
 namespace PolySnake_Launcher
 {
+    /// <summary>
+    /// Partial class representing the Level Selection and Launch window of the game.
+    /// Serializes game settings, starts the Unity game executable, and monitors 
+    /// dynamic results files (json) to display score reports.
+    /// </summary>
     public partial class Form1 : Form
     {
+        // Periodic timer to check for game-over results files
         private System.Windows.Forms.Timer resultsTimer;
 
         public Form1()
@@ -24,11 +30,13 @@ namespace PolySnake_Launcher
 
         private void Form1_Load(object sender, EventArgs e)
         {
+            // Configure default control indexes
             comboMapType.SelectedIndex = 0; // Default to TM1_MainTestScene
             comboGameMode.SelectedIndex = 0; // Default to Time Limit
             comboTimeOfDay.SelectedIndex = 0; // Default to Day
             comboDifficulty.SelectedIndex = 1; // Default to Normal
 
+            // Handle preview updates when configurations change
             comboMapType.SelectedIndexChanged += UpdatePreviewImage;
             comboTimeOfDay.SelectedIndexChanged += UpdatePreviewImage;
 
@@ -50,6 +58,7 @@ namespace PolySnake_Launcher
 
                 if (string.IsNullOrEmpty(mapType)) return;
 
+                // Determine filename by map properties
                 string fileName;
                 if (mapType == "TM1_MainTestScene")
                 {
@@ -63,6 +72,7 @@ namespace PolySnake_Launcher
 
                 if (File.Exists(assetsPath))
                 {
+                    // Dispose of old bitmap images to clear system memory locks
                     if (picPreview.Image != null)
                     {
                         var oldImage = picPreview.Image;
@@ -70,6 +80,7 @@ namespace PolySnake_Launcher
                         oldImage.Dispose();
                     }
 
+                    // Open file stream read-only to avoid locking the physical file on disk
                     using (FileStream fs = new FileStream(assetsPath, FileMode.Open, FileAccess.Read))
                     {
                         using (Image tempImg = Image.FromStream(fs))
@@ -103,10 +114,10 @@ namespace PolySnake_Launcher
                     string json = File.ReadAllText(resultsPath);
                     var result = JsonSerializer.Deserialize<GameResults>(json);
 
-                    // Delete the file
+                    // Delete the temporary file
                     File.Delete(resultsPath);
 
-                    // Force the Launcher to the front of the screen
+                    // Force the Launcher to the front of the screen to alert the player
                     this.TopMost = true;
                     MessageBox.Show($"Game Finished!\n\nReason: {result.Reason}\nFinal Score: {result.FinalScore}", "Score Report", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     this.TopMost = false;
@@ -123,8 +134,6 @@ namespace PolySnake_Launcher
             public string? Reason { get; set; }
         }
 
-
-
         private void comboGameMode_SelectedIndexChanged(object sender, EventArgs e)
         {
             // Hide everything first
@@ -135,7 +144,7 @@ namespace PolySnake_Launcher
 
             string? selectedMode = comboGameMode.SelectedItem?.ToString();
 
-            // Show only what's relevant for the selected game mode
+            // Show only controls relevant for the selected game mode
             if (selectedMode == "Time Trial")
             {
                 lblTimeLimit.Visible = true;
@@ -156,6 +165,8 @@ namespace PolySnake_Launcher
         private void comboDifficulty_SelectedIndexChanged(object sender, EventArgs e)
         {
             string? diff = comboDifficulty.SelectedItem?.ToString();
+            
+            // Assign predefined speed settings matching standard difficulty presets
             if (diff == "Easy")
             {
                 trackPlayerSpeed.Value = 5;
@@ -210,6 +221,7 @@ namespace PolySnake_Launcher
                 else if (selectedMode == "Goal Size")
                     mappedMode = "Target Size";
 
+                // Initialize configurations structure
                 GameSettings settings = new GameSettings
                 {
                     MapMode = comboMapType.SelectedItem?.ToString() ?? "Sphere",
@@ -223,11 +235,13 @@ namespace PolySnake_Launcher
                     Difficulty = comboDifficulty.SelectedItem?.ToString() ?? "Normal"
                 };
 
+                // Write options payload to My Documents directory
                 string jsonString = JsonSerializer.Serialize(settings);
                 string docsPath = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
                 string filePath = Path.Combine(docsPath, "SnakeGameSettings.json");
                 File.WriteAllText(filePath, jsonString);
 
+                // Run Unity game binary
                 string gamePath = @"C:\Users\Kahrd\PolySnake\PolySnake_Game\PolySnake_Build\PolySnake.exe";
                 if (File.Exists(gamePath))
                 {
@@ -246,7 +260,6 @@ namespace PolySnake_Launcher
 
         private void button1_Click(object sender, EventArgs e)
         {
-            this.KeyDown += (s, e) => { if (e.KeyCode == Keys.Escape) this.Close(); };
             this.Close();
         }
     }

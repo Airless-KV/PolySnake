@@ -4,6 +4,10 @@ using System.Text.Json;
 
 namespace PolySnake_Launcher
 {
+    /// <summary>
+    /// Data model representing system configuration profiles for display, performance, and volume.
+    /// Synchronizes launcher preferences with the Unity game process by reading and writing to a shared JSON file.
+    /// </summary>
     [Serializable]
     public class SystemSettings
     {

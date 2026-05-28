@@ -1,5 +1,9 @@
 using UnityEngine;
 
+/// <summary>
+/// Keeps track of the current player score and exposes getter/setter routines.
+/// Implements a basic Singleton pattern.
+/// </summary>
 public class MainScoreManager : MonoBehaviour
 {
     public static MainScoreManager Instance;
@@ -8,6 +12,7 @@ public class MainScoreManager : MonoBehaviour
 
     void Awake()
     {
+        // Enforce basic Singleton pattern
         if (Instance == null) Instance = this;
         else Destroy(gameObject);
     }

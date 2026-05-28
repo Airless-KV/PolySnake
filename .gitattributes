@@ -150,3 +150,6 @@ Packages/packages-lock.json linguist-generated
 # Exceptions for .asset files such as lightning pre-baking
 LightingData.asset     binary
 *.resS filter=lfs diff=lfs merge=lfs -text
+
+# Exclude compiled game builds from repository language statistics
+PolySnake_Game/PolySnake_Build/** linguist-vendored

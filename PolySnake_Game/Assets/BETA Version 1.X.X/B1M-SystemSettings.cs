@@ -2,6 +2,10 @@ using System;
 using System.IO;
 using UnityEngine;
 
+/// <summary>
+/// Data model representing persistent display, performance, and audio configurations.
+/// Serializes to and deserializes from a JSON file in the user's Documents folder.
+/// </summary>
 [Serializable]
 public class SystemSettings
 {

@@ -1,5 +1,10 @@
 using UnityEngine;
 
+/// <summary>
+/// Audio manager controller in charge of music and SFX.
+/// Caches AudioSources, dynamically loads background tracks and sound effects 
+/// from resources, and handles volume updates.
+/// </summary>
 public class MainSoundManager : MonoBehaviour
 {
     public static MainSoundManager Instance;
@@ -9,11 +14,13 @@ public class MainSoundManager : MonoBehaviour
 
     void Awake()
     {
+        // Enforce DontDestroyOnLoad Singleton pattern to persist music across scenes
         if (Instance == null)
         {
             Instance = this;
             DontDestroyOnLoad(gameObject);
 
+            // Construct and configure audio sources dynamically
             musicSource = gameObject.AddComponent<AudioSource>();
             musicSource.loop = true;
             musicSource.playOnAwake = false;
@@ -52,9 +59,11 @@ public class MainSoundManager : MonoBehaviour
                 break;
         }
 
+        // Dynamically load BGM audio clip from Unity resources
         AudioClip clip = Resources.Load<AudioClip>(trackPath);
         if (clip != null)
         {
+            // Do not restart if the correct clip is already playing
             if (musicSource.clip == clip && musicSource.isPlaying) return;
 
             musicSource.clip = clip;
@@ -70,6 +79,7 @@ public class MainSoundManager : MonoBehaviour
     public void PlaySFX(string sfxName)
     {
         string sfxPath = "SFX/" + sfxName;
+        // Dynamically load SFX audio clip from Unity resources
         AudioClip clip = Resources.Load<AudioClip>(sfxPath);
 
         if (clip != null)

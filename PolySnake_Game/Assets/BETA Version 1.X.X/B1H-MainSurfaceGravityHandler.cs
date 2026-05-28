@@ -1,5 +1,10 @@
 using UnityEngine;
 
+/// <summary>
+/// Custom surface gravity handler that simulates gravity pulling towards the nearest ground.
+/// Supports planet-like curvature (e.g., Spherical, Cube) by dynamically aligning the object's upright rotation
+/// based on the surface normals hit by a starburst of raycasts.
+/// </summary>
 public class MainSurfaceGravityHandler : MonoBehaviour
 {
     [Header("Performance Settings")]
@@ -25,9 +30,11 @@ public class MainSurfaceGravityHandler : MonoBehaviour
 
     void Start()
     {
+        // Cache Rigidbody and disable Unity's standard gravity
         rb = GetComponent<Rigidbody>();
         rb.useGravity = false;
 
+        // Initialize local-space directions for starburst ground detection raycasts
         starburstDirections = new Vector3[]
         {
             -Vector3.up,                                  // 1: Straight Down (Belly)
@@ -49,6 +56,7 @@ public class MainSurfaceGravityHandler : MonoBehaviour
 
         float closestDistance = Mathf.Infinity;
 
+        // Run the configured number of raycasts to search for nearby surfaces
         for (int i = 0; i < activeRaycasts; i++)
         {
             Vector3 localDir = starburstDirections[i];
@@ -60,11 +68,13 @@ public class MainSurfaceGravityHandler : MonoBehaviour
                 Debug.DrawRay(transform.position, worldDir * rayLength, Color.green);
             }
 
+            // Adjust ray distance to map scale if necessary
             float dynamicRayLength = Mathf.Max(rayLength, MainGameBootManager.CurrentMapSize);
 
             RaycastHit hit;
             if (Physics.Raycast(transform.position, worldDir, out hit, dynamicRayLength, groundLayer))
             {
+                // Track the closest surface normal to align to
                 if (hit.distance < closestDistance)
                 {
                     closestDistance = hit.distance;
@@ -76,12 +86,15 @@ public class MainSurfaceGravityHandler : MonoBehaviour
 
         if (hitFound)
         {
+            // Apply gravity pulling down along the surface normal
             float dynamicGravity = gravityForce * 10f; 
             rb.AddForce(-bestNormal * dynamicGravity, ForceMode.Acceleration);
 
+            // Re-align local UP direction with normal
             if (alignUpright)
             {
                 float angleDifference = Vector3.Angle(transform.up, bestNormal);
+                // Adjust interpolation speed depending on how far offset we are
                 float currentAlignSpeed = Mathf.Lerp(minAlignSpeed, maxAlignSpeed, angleDifference / 45f);
 
                 Quaternion targetRotation = Quaternion.FromToRotation(transform.up, bestNormal) * transform.rotation;
@@ -90,15 +103,19 @@ public class MainSurfaceGravityHandler : MonoBehaviour
         }
         else
         {
+            // Recovery behavior if we fly off the map
             Vector3 recoveryDirection = Vector3.down; // Default for flat maps
             
+            // For curved planet shapes, recovery direction is inwards towards the origin center (0,0,0)
             if (MainGameBootManager.CurrentMapName.Contains("Sphere") || MainGameBootManager.CurrentMapName.Contains("Cube"))
             {
                 recoveryDirection = (Vector3.zero - transform.position).normalized;
             }
 
+            // Apply pull force towards recovery direction
             rb.AddForce(recoveryDirection * gravityForce * 2f, ForceMode.Acceleration);
 
+            // Turn snake to face outward from recovery direction
             if (alignUpright)
             {
                 Quaternion targetRotation = Quaternion.FromToRotation(transform.up, -recoveryDirection) * transform.rotation;

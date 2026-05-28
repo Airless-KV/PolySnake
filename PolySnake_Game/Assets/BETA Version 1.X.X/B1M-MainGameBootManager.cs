@@ -2,8 +2,14 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.IO;
 
+/// <summary>
+/// Static boot manager responsible for initializing the game settings at startup.
+/// Loads dynamic launcher options from JSON, configures rendering and audio, 
+/// builds game controllers, and navigates to/initializes the target level scene.
+/// </summary>
 public static class MainGameBootManager
 {
+    // Global static fields holding game session parameters
     public static string CurrentMapName = "TM1_MainTestScene";
     public static float CurrentMapSize = 200f;
     public static string CurrentGameMode = "TimeLimit";
@@ -45,6 +51,7 @@ public static class MainGameBootManager
         }
         Application.targetFrameRate = sysSettings.FrameRateLimit;
 
+        // Resolve game configuration path from documents directory
         string docsPath = System.Environment.GetFolderPath(System.Environment.SpecialFolder.MyDocuments);
         string filePath = Path.Combine(docsPath, "SnakeGameSettings.json");
 
@@ -55,6 +62,7 @@ public static class MainGameBootManager
             string jsonText = File.ReadAllText(filePath);
             GameSettings loadedSettings = JsonUtility.FromJson<GameSettings>(jsonText);
 
+            // Override defaults with values parsed from JSON
             CurrentMapName = loadedSettings.MapMode;
             CurrentMapSize = Mathf.Clamp(loadedSettings.MapSize, 5f, 50f);
             CurrentGameMode = loadedSettings.GameMode;
@@ -70,8 +78,10 @@ public static class MainGameBootManager
             Debug.LogWarning("No settings file found. Using default testing rules.");
         }
 
+        // Register scene load callback to apply game rules inside the correct scene
         SceneManager.sceneLoaded += OnSceneLoaded;
 
+        // Transition to target level if not currently in it
         if (SceneManager.GetActiveScene().name != CurrentMapName)
         {
             Debug.Log("Loading Map Scene: " + CurrentMapName);
@@ -93,6 +103,7 @@ public static class MainGameBootManager
 
     private static void ApplyRulesToWorld()
     {
+        // Fetch the apple object to update its coordinates and limits relative to map scale
         MainApple appleScript = Object.FindAnyObjectByType<MainApple>();
         if (appleScript != null)
         {
@@ -111,19 +122,25 @@ public static class MainGameBootManager
                 Debug.Log("Resized Map visually to: " + CurrentMapSize);
             }
 
+            // Sync transforms to update physics collider bounds
             Physics.SyncTransforms();
 
+            // Spawn apple at its first random location
             appleScript.RandomizePosition();
         }
 
+        // Reposition player onto surface
         RepositionPlayer(appleScript);
 
+        // Instantiate Referee / Game Mode controller in scene
         GameObject referee = new GameObject("GameModeReferee");
         referee.AddComponent<MainGameModeController>();
 
+        // Instantiate Score Manager in scene
         GameObject scoreMgr = new GameObject("ScoreManager");
         scoreMgr.AddComponent<MainScoreManager>();
 
+        // Instantiate Sound Manager singleton if not present
         if (MainSoundManager.Instance == null)
         {
             GameObject soundObj = new GameObject("SoundManager");
@@ -131,12 +148,14 @@ public static class MainGameBootManager
         }
         MainSoundManager.Instance.PlayMusicForDifficulty(CurrentDifficulty);
 
+        // Instantiate Pause Settings controller if not present
         if (MainInGameSettings.Instance == null)
         {
             GameObject settingsObj = new GameObject("InGameSettings");
             settingsObj.AddComponent<MainInGameSettings>();
         }
 
+        // Disable death walls if endurance mode is enabled
         if (IsEndurance)
         {
             GameObject[] walls = GameObject.FindGameObjectsWithTag("wallCollision_Death");
@@ -147,6 +166,7 @@ public static class MainGameBootManager
             Debug.Log("Endurance Mode: Disabled Walls.");
         }
 
+        // Load day/night skybox material from Resources
         string skyboxName = (TimeOfDay == "Night") ? "FS002_Night_Moonless" : "FS002_Day_Sunless";
         Material skyMat = Resources.Load<Material>(skyboxName);
         if (skyMat != null)
@@ -168,6 +188,7 @@ public static class MainGameBootManager
         GameObject player = GameObject.FindGameObjectWithTag("snakeHead_Player");
         if (player != null)
         {
+            // Calculate start coordinates directly overhead and project down to find planet surface
             Vector3 startPos = appleScript.geometryCenter.position + (Vector3.up * CurrentMapSize * 2f);
             Vector3 direction = -Vector3.up;
 
@@ -177,8 +198,10 @@ public static class MainGameBootManager
                 float verticalOffset = 0.6f;
                 player.transform.position = hit.point + (hit.normal * verticalOffset);
                 
+                // Align player UP normal with surface normal
                 player.transform.up = hit.normal;
 
+                // Pass player speed configurations
                 MainPlayerInputHandler inputHandler = player.GetComponent<MainPlayerInputHandler>();
                 if (inputHandler != null)
                 {
@@ -197,6 +220,5 @@ public static class MainGameBootManager
         {
             Debug.LogWarning("Could not find the player to reposition (looking for tag 'snakeHead_Player').");
         }
-
     }
 }

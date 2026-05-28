@@ -2,6 +2,11 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using System.IO;
 
+/// <summary>
+/// Controls the pause menu / in-game system settings GUI overlay.
+/// Configures resolution, frame rate caps, BGM and SFX volume sliders, and full screen toggles.
+/// Saves values to and loads from the system settings configuration file.
+/// </summary>
 public class MainInGameSettings : MonoBehaviour
 {
     public static MainInGameSettings Instance;
@@ -9,10 +14,11 @@ public class MainInGameSettings : MonoBehaviour
     private bool isMenuOpen = false;
     private SystemSettings settings;
 
-    // Available values
+    // Available resolution configurations
     private string[] resolutions = { "1920x1080", "1280x720", "2560x1440", "1600x900", "1024x768" };
     private int selectedResIndex = 1; // Default to 1280x720
 
+    // Frame rate caps list
     private string[] fpsLimits = { "30 FPS", "60 FPS", "120 FPS", "144 FPS", "Unlimited" };
     private int selectedFpsIndex = 1; // Default to 60 FPS
 
@@ -21,12 +27,13 @@ public class MainInGameSettings : MonoBehaviour
     private float sfxVol = 0.8f;
     private bool fullscreen = false;
 
-    // GUI Textures & Styles
+    // GUI Background Textures
     private Texture2D overlayBgTex;
     private Texture2D modalBgTex;
     private Texture2D buttonNormalTex;
     private Texture2D buttonHoverTex;
 
+    // GUI Styles for visual rendering
     private GUIStyle titleStyle;
     private GUIStyle headerStyle;
     private GUIStyle labelStyle;
@@ -36,6 +43,7 @@ public class MainInGameSettings : MonoBehaviour
 
     void Awake()
     {
+        // Enforce singleton and carry across scene reloads
         if (Instance == null)
         {
             Instance = this;
@@ -49,7 +57,7 @@ public class MainInGameSettings : MonoBehaviour
 
     void Start()
     {
-        // Load settings initially
+        // Load initial config parameters from file and initialize texture assets
         settings = SystemSettings.Load();
         ApplyLoadedSettings();
         InitGUIAssets();
@@ -57,8 +65,9 @@ public class MainInGameSettings : MonoBehaviour
 
     void Update()
     {
-        // Listen for ESC key using new Input System, with fallback to legacy Input
         bool escPressed = false;
+        
+        // Listen for ESC/Menu hotkey with new input system or legacy fallback
         if (Keyboard.current != null)
         {
             if (Keyboard.current.escapeKey.wasPressedThisFrame)
@@ -86,15 +95,16 @@ public class MainInGameSettings : MonoBehaviour
 
         if (isMenuOpen)
         {
-            // Pause the game
+            // Pause game simulation
             Time.timeScale = 0f;
-            // Load latest settings from file in case launcher changed them
+            
+            // Reload settings in case external files updated
             settings = SystemSettings.Load();
             ApplyLoadedSettings();
         }
         else
         {
-            // Unpause the game
+            // Resume game simulation and commit settings
             Time.timeScale = 1f;
             SaveAndApplySettings();
         }
@@ -104,11 +114,11 @@ public class MainInGameSettings : MonoBehaviour
     {
         if (settings == null) settings = new SystemSettings();
 
-        // 1. Resolution
+        // 1. Resolution Selection
         selectedResIndex = System.Array.IndexOf(resolutions, settings.Resolution);
         if (selectedResIndex < 0) selectedResIndex = 1; // Default 1280x720
 
-        // 2. FPS Limit
+        // 2. FPS Limit Selection
         string fpsString = settings.FrameRateLimit switch
         {
             30 => "30 FPS",
@@ -120,12 +130,12 @@ public class MainInGameSettings : MonoBehaviour
         selectedFpsIndex = System.Array.IndexOf(fpsLimits, fpsString);
         if (selectedFpsIndex < 0) selectedFpsIndex = 1; // Default 60 FPS
 
-        // 3. Volumes
+        // 3. Audio Volume clamping
         masterVol = Mathf.Clamp01(settings.MasterVolume);
         musicVol  = Mathf.Clamp01(settings.MusicVolume);
         sfxVol    = Mathf.Clamp01(settings.SFXVolume);
 
-        // 4. Fullscreen
+        // 4. Display fullscreen flag
         fullscreen = settings.Fullscreen;
 
         ApplyEngineSettings();
@@ -133,14 +143,14 @@ public class MainInGameSettings : MonoBehaviour
 
     private void ApplyEngineSettings()
     {
-        // 1. Apply Resolution
+        // 1. Update resolution and fullscreen modes
         string[] resParts = resolutions[selectedResIndex].Split('x');
         if (resParts.Length == 2 && int.TryParse(resParts[0], out int w) && int.TryParse(resParts[1], out int h))
         {
             Screen.SetResolution(w, h, fullscreen);
         }
 
-        // 2. Apply FPS Limit
+        // 2. Apply FPS frame rate cap limits
         int fpsVal = fpsLimits[selectedFpsIndex] switch
         {
             "30 FPS" => 30,
@@ -151,7 +161,7 @@ public class MainInGameSettings : MonoBehaviour
         };
         Application.targetFrameRate = fpsVal;
 
-        // 3. Apply Audio
+        // 3. Apply volume changes to the sound manager
         if (MainSoundManager.Instance != null)
         {
             MainSoundManager.Instance.SetVolumes(masterVol, musicVol, sfxVol);
@@ -256,12 +266,12 @@ public class MainInGameSettings : MonoBehaviour
         Rect modalRect = new Rect(boxX, boxY, boxW, boxH);
         GUI.DrawTexture(modalRect, modalBgTex);
 
-        // Padding within the box
+        // Padding dimensions within the box
         float px = boxX + 30f;
         float py = boxY + 25f;
         float itemW = boxW - 60f;
 
-        // Title
+        // Title text rendering
         GUI.Label(new Rect(px, py, itemW, 40f), "SYSTEM SETTINGS", titleStyle);
         py += 55f;
 
@@ -269,7 +279,7 @@ public class MainInGameSettings : MonoBehaviour
         GUI.Label(new Rect(px, py, itemW, 25f), "Display / Video", headerStyle);
         py += 30f;
 
-        // Resolution selector row
+        // Resolution selector row controls
         GUI.Label(new Rect(px, py, 120f, 25f), "Resolution", labelStyle);
         if (GUI.Button(new Rect(px + 180f, py, 30f, 25f), "<", cycleBtnStyle))
         {
@@ -284,7 +294,7 @@ public class MainInGameSettings : MonoBehaviour
         }
         py += 35f;
 
-        // Frame rate limit row
+        // Frame rate limit row controls
         GUI.Label(new Rect(px, py, 120f, 25f), "Frame Rate Limit", labelStyle);
         if (GUI.Button(new Rect(px + 180f, py, 30f, 25f), "<", cycleBtnStyle))
         {
@@ -299,7 +309,7 @@ public class MainInGameSettings : MonoBehaviour
         }
         py += 45f;
 
-        // Fullscreen Selector Row
+        // Fullscreen Selector Row controls
         GUI.Label(new Rect(px, py, 120f, 25f), "Fullscreen", labelStyle);
         if (GUI.Button(new Rect(px + 180f, py, 30f, 25f), "<", cycleBtnStyle))
         {
@@ -314,11 +324,11 @@ public class MainInGameSettings : MonoBehaviour
         }
         py += 40f;
 
-        // SECTION: Audio Settings
+        // SECTION: Audio Settings header
         GUI.Label(new Rect(px, py, itemW, 25f), "Audio / Volume", headerStyle);
         py += 30f;
 
-        // Master Volume slider
+        // Master Volume slider control
         GUI.Label(new Rect(px, py, 150f, 20f), "Master Volume", labelStyle);
         float newMaster = GUI.HorizontalSlider(new Rect(px + 180f, py + 5f, 200f, 20f), masterVol, 0f, 1f);
         GUI.Label(new Rect(px + 390f, py, 50f, 20f), $"{(int)(masterVol * 100)}%", valStyle);
@@ -329,7 +339,7 @@ public class MainInGameSettings : MonoBehaviour
         }
         py += 35f;
 
-        // Music / BGM Volume slider
+        // Music / BGM Volume slider control
         GUI.Label(new Rect(px, py, 150f, 20f), "Music / BGM Volume", labelStyle);
         float newMusic = GUI.HorizontalSlider(new Rect(px + 180f, py + 5f, 200f, 20f), musicVol, 0f, 1f);
         GUI.Label(new Rect(px + 390f, py, 50f, 20f), $"{(int)(musicVol * 100)}%", valStyle);
@@ -340,7 +350,7 @@ public class MainInGameSettings : MonoBehaviour
         }
         py += 35f;
 
-        // SFX Volume slider
+        // SFX Volume slider control
         GUI.Label(new Rect(px, py, 150f, 20f), "SFX Volume", labelStyle);
         float newSFX = GUI.HorizontalSlider(new Rect(px + 180f, py + 5f, 200f, 20f), sfxVol, 0f, 1f);
         GUI.Label(new Rect(px + 390f, py, 50f, 20f), $"{(int)(sfxVol * 100)}%", valStyle);
@@ -351,18 +361,18 @@ public class MainInGameSettings : MonoBehaviour
         }
         py += 60f;
 
-        // Action Buttons
+        // Action Buttons positioning
         float btnW = 200f;
         float btnH = 40f;
         
-        // Save & Close
+        // Save & Close button
         if (GUI.Button(new Rect(boxX + 40f, py, btnW, btnH), "✔  SAVE & RESUME", btnStyle))
         {
             SaveAndApplySettings();
             ToggleMenu();
         }
 
-        // Quit to Launcher
+        // Quit to Launcher execution
         if (GUI.Button(new Rect(boxX + boxW - 240f, py, btnW, btnH), "✖  QUIT GAME", btnStyle))
         {
             SaveAndApplySettings();

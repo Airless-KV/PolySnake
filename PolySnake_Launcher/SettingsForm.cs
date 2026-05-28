@@ -4,6 +4,11 @@ using System.Windows.Forms;
 
 namespace PolySnake_Launcher
 {
+    /// <summary>
+    /// Partial class representing the Settings Configuration window.
+    /// Handles editing and saving master/music/SFX audio volumes, display resolutions, 
+    /// and fullscreen modes to coordinate system settings.
+    /// </summary>
     public partial class SettingsForm : Form
     {
         public SettingsForm()
@@ -13,16 +18,16 @@ namespace PolySnake_Launcher
             ApplyHoverStyles();
             LoadCurrentSettings();
 
-            // Set up ESC key handler to close the form
+            // Set up ESC key handler to close the form since there's no border window
             this.KeyPreview = true;
             this.KeyDown += (s, e) => { if (e.KeyCode == Keys.Escape) Close(); };
 
-            // Real-time trackbar label updates
+            // Real-time trackbar volume label updates
             trackMasterVol.Scroll += (s, e) => lblMasterVolVal.Text = $"{trackMasterVol.Value}%";
             trackMusicVol.Scroll += (s, e) => lblMusicVolVal.Text = $"{trackMusicVol.Value}%";
             trackSFXVol.Scroll += (s, e) => lblSFXVolVal.Text = $"{trackSFXVol.Value}%";
 
-            // Wire up buttons
+            // Wire up Save and Cancel button click callbacks
             btnSave.Click += BtnSave_Click;
             btnCancel.Click += BtnCancel_Click;
         }
@@ -46,14 +51,14 @@ namespace PolySnake_Launcher
         {
             SystemSettings current = SystemSettings.Load();
 
-            // 1. Resolution
+            // 1. Load Resolution
             int resIndex = comboResolution.FindStringExact(current.Resolution);
             if (resIndex >= 0)
                 comboResolution.SelectedIndex = resIndex;
             else
                 comboResolution.SelectedIndex = 1; // Default to 1280x720 (index 1)
 
-            // 2. Frame Rate Limit
+            // 2. Load Frame Rate Limit mapping
             string fpsString = current.FrameRateLimit switch
             {
                 30 => "30 FPS",
@@ -69,10 +74,10 @@ namespace PolySnake_Launcher
             else
                 comboFrameRate.SelectedIndex = 1; // Default to 60 FPS (index 1)
 
-            // 2b. Fullscreen
+            // 2b. Load Fullscreen state
             chkFullscreen.Checked = current.Fullscreen;
 
-            // 3. Audio Volumes
+            // 3. Load Audio Volumes as percentage scales
             int masterPct = (int)Math.Round(current.MasterVolume * 100);
             int musicPct = (int)Math.Round(current.MusicVolume * 100);
             int sfxPct = (int)Math.Round(current.SFXVolume * 100);
@@ -90,13 +95,13 @@ namespace PolySnake_Launcher
         {
             SystemSettings current = new SystemSettings();
 
-            // 1. Resolution
+            // 1. Save Resolution
             if (comboResolution.SelectedItem != null)
             {
                 current.Resolution = comboResolution.SelectedItem.ToString() ?? "1280x720";
             }
 
-            // 2. Frame Rate Limit
+            // 2. Save Frame Rate Limit
             if (comboFrameRate.SelectedItem != null)
             {
                 string fpsText = comboFrameRate.SelectedItem.ToString() ?? "60 FPS";
@@ -110,10 +115,10 @@ namespace PolySnake_Launcher
                 };
             }
 
-            // 2b. Fullscreen
+            // 2b. Save Fullscreen state
             current.Fullscreen = chkFullscreen.Checked;
 
-            // 3. Volumes
+            // 3. Save Volumes mapping back to floats (0 to 1)
             current.MasterVolume = trackMasterVol.Value / 100f;
             current.MusicVolume = trackMusicVol.Value / 100f;
             current.SFXVolume = trackSFXVol.Value / 100f;
@@ -131,7 +136,6 @@ namespace PolySnake_Launcher
 
         private void btnSave_Click_1(object sender, EventArgs e)
         {
-
         }
     }
 }

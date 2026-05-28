@@ -1,10 +1,16 @@
 using UnityEngine;
 using TMPro;
 
+/// <summary>
+/// Manages the in-game HUD displays including updating the text displays for 
+/// the score counter and game timer, and triggering warning alerts near time limits.
+/// </summary>
 public class MainGameHUDManager : MonoBehaviour
 {
+    [Tooltip("TextMeshPro text element displaying current score progress.")]
     public TextMeshProUGUI scoreText;
 
+    [Tooltip("TextMeshPro text element displaying the current time remaining or elapsed time.")]
     public TextMeshProUGUI timerText;
 
     private string gameMode;
@@ -17,10 +23,12 @@ public class MainGameHUDManager : MonoBehaviour
 
     private bool gameEnded = false;
 
+    // Track the last second we played the warning tick sound to prevent spamming
     private int lastTickSecond = -1;
 
     void Start()
     {
+        // Load initial rule definitions from boot settings
         gameMode         = MainGameBootManager.CurrentGameMode;
         timeLimitSeconds = MainGameBootManager.TimeLimit;
         targetSize       = MainGameBootManager.TargetSize;
@@ -34,6 +42,7 @@ public class MainGameHUDManager : MonoBehaviour
 
     void Update()
     {
+        // Sync local game state with active game mode controller status
         if (MainGameModeController.Instance != null && MainGameModeController.Instance.IsGameEnded)
         {
             gameEnded = true;
@@ -60,6 +69,7 @@ public class MainGameHUDManager : MonoBehaviour
             }
         }
 
+        // Draw HUD values on screen
         UpdateScoreDisplay();
         UpdateTimerDisplay();
     }
@@ -92,6 +102,7 @@ public class MainGameHUDManager : MonoBehaviour
         if (gameMode == "Time Limit")
         {
             timerText.text  = FormatTime(timeRemaining);
+            // Flash red under 10 seconds, otherwise standard green
             timerText.color = timeRemaining <= 10f ? warningRed : neonGreen;
         }
         else
