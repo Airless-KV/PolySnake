@@ -1,9 +1,3 @@
-<p align="center">
-  <!-- [STEAM MEDIA SLOT] Uncomment once docs/media/hero-banner.png is added:
-  <img src="docs/media/hero-banner.png" alt="PolySnake Banner" width="100%">
-  -->
-</p>
-
 <h1 align="center">🐍 PolySnake</h1>
 
 <p align="center">
@@ -24,41 +18,6 @@
 
 ---
 
-<!-- [STEAM MEDIA SLOT] Main Gameplay Trailer GIF — uncomment once docs/media/trailer.gif is added:
-<p align="center">
-  <img src="docs/media/trailer.gif" alt="PolySnake 360-Degree Gameplay Trailer" width="85%">
-</p>
--->
-
-<!-- [STEAM MEDIA SLOT] Screenshot Gallery — uncomment as you add images to docs/media/:
-## Screenshots
-
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="docs/media/screenshot-sphere.png" alt="Sphere Map Gameplay" width="100%"><br>
-      <sub><b>Sphere Planet Mode</b></sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="docs/media/screenshot-cube.png" alt="Cube Map Gameplay" width="100%"><br>
-      <sub><b>Cube Surface Navigation</b></sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <img src="docs/media/screenshot-night.png" alt="Night Lighting Mode" width="100%"><br>
-      <sub><b>Night Mode &amp; Custom Shaders</b></sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="docs/media/feature-launcher.png" alt="WinForms Companion Launcher" width="100%"><br>
-      <sub><b>.NET 9 Companion Launcher</b></sub>
-    </td>
-  </tr>
-</table>
--->
-
----
-
 ## 🎮 About This Game
 
 Take the addictive gameplay of the classic arcade hit, throw out the 2D flat grid, and wrap it around massive 3D surfaces. In **PolySnake**, gravity is relative and the world is your playground—whether you are slithering across the curvature of a planetary sphere or rounding the sharp edges of a cube or capsule, every turn matters.
@@ -69,22 +28,10 @@ Take the addictive gameplay of the classic arcade hit, throw out the 2D flat gri
 
 ### 1. 3D Surface Navigation & Projected Physics
 
-<!-- [STEAM MEDIA SLOT] Uncomment once docs/media/feature-sphere.gif is added:
-<p align="center">
-  <img src="docs/media/feature-sphere.gif" alt="3D Surface Gravity Alignment" width="75%">
-</p>
--->
-
 - **Four Selectable Maps**: Play on **Sphere**, **Cube**, **Capsule**, or **TM1_MainTestScene**, each selectable in **Day** or **Night** skybox/lighting presets.
 - **Relative Gravity & Intelligent Camera**: Smoothly transition across curved surfaces and 90° edges using custom surface-alignment math, HLSL/ShaderLab shaders, and Cinemachine camera tracking.
 
 ### 2. Game Modes & Difficulty Presets
-
-<!-- [STEAM MEDIA SLOT] Uncomment once docs/media/feature-modes.gif is added:
-<p align="center">
-  <img src="docs/media/feature-modes.gif" alt="Game Modes and Apples" width="75%">
-</p>
--->
 
 - **Survival (Endurance)**: Classic gameplay—grow as long as possible without colliding.
 - **Time Trial**: Race against a configurable countdown timer to collect apples and maximize your score.
@@ -92,12 +39,6 @@ Take the addictive gameplay of the classic arcade hit, throw out the 2D flat gri
 - **Difficulty Presets**: Pick **Easy** (speed `5`), **Normal** (speed `10`), **Hard** (speed `20`), or **Custom** speed and map size sliders.
 
 ### 3. WinForms Companion Launcher
-
-<!-- [STEAM MEDIA SLOT] Uncomment once docs/media/feature-launcher.png is added:
-<p align="center">
-  <img src="docs/media/feature-launcher.png" alt="PolySnake Companion Launcher UI" width="75%">
-</p>
--->
 
 - **Borderless Dark Dashboard**: Configure map type, day/night atmosphere, game mode, difficulty, and audio/system settings before launching.
 - **JSON Configuration & Score Reporting**: Writes your configuration to `SnakeGameSettings.json` in `My Documents`, launches the Unity executable, and watches for `SnakeGameResults.json` to display post-match score reports.
@@ -122,7 +63,6 @@ Take the addictive gameplay of the classic arcade hit, throw out the 2D flat gri
 PolySnake/
 ├── LICENSE                         # MIT License
 ├── README.md                       # Project & Steam-style showcase page
-├── docs/media/                     # README banners, GIFs & screenshots
 ├── PolySnake_Game/
 │   ├── Assets/
 │   │   ├── ALPHA Version 1.X.X..4.X.X/
