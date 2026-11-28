@@ -101,8 +101,7 @@ PolySnake/
 
 1. Clone the repository with **Git LFS** enabled (`git lfs install && git lfs pull`).
 2. Run `PolySnake_Game/PolySnake_Build/PolySnake.exe` directly, **or** launch via `PolySnake_Launcher`:
-   - Open `PolySnake_Launcher/PolySnake_Launcher.sln` in Visual Studio and build/run.
-   - *Note:* `PolySnake_Launcher/Form1.cs` currently looks for the game binary at `C:\Users\Kahrd\PolySnake\PolySnake_Game\PolySnake_Build\PolySnake.exe`. If your clone is in a different location, update `gamePath` in `Form1.cs` before building the launcher.
+   - Open `PolySnake_Launcher/PolySnake_Launcher.sln` in Visual Studio and build/run (the launcher automatically locates `PolySnake_Game/PolySnake_Build/PolySnake.exe` relative to the repository/executable directory).
 
 ### For Developers (Opening the Project)
 

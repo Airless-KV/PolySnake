@@ -20,9 +20,10 @@ namespace PolySnake_Launcher
         {
             try
             {
-                // Absolute path to the custom Minecraft TTF font file
-                string path = "C:\\Users\\Kahrd\\PolySnake\\PolySnake_Launcher\\Assets\\Minecraft.ttf";
-                if (File.Exists(path))
+                string? path = PathResolver.FindExistingFile(
+                    Path.Combine("Assets", "Minecraft.ttf"),
+                    Path.Combine("PolySnake_Launcher", "Assets", "Minecraft.ttf"));
+                if (path != null)
                 {
                     FontCollection.AddFontFile(path);
                     CustomFontFamily = FontCollection.Families[0];
