@@ -24,8 +24,9 @@
 /PolySnake_Game/[Aa]ssets/Plugins/Editor/JetBrains*
 *.DotSettings.user
 
-# Visual Studio / Gradle / Consulo (Unity side)
+# Visual Studio / Gradle / Consulo / VS Code (Unity side)
 /PolySnake_Game/.vs/
+/PolySnake_Game/.vscode/
 /PolySnake_Game/.gradle/
 /PolySnake_Game/ExportedObj/
 /PolySnake_Game/.consulo/
@@ -34,6 +35,7 @@
 /PolySnake_Game/*.csproj
 /PolySnake_Game/*.unityproj
 /PolySnake_Game/*.sln
+/PolySnake_Game/*.slnx
 *.suo
 *.tmp
 *.user
@@ -79,9 +81,12 @@ InitTestScene*.unity*
 /PolySnake_Game/[Aa]ssets/[Ii]nit[Tt]est[Ss]cene*.unity*
 
 # ==========================================
-# === 2. WINFORMS LAUNCHER IGNORES =========
+# === 2. LAUNCHERS & LINUX BUILD ===========
 # ==========================================
 
 /PolySnake_Launcher/.vs/
 /PolySnake_Launcher/bin/
 /PolySnake_Launcher/obj/
+/PolySnake_Launcher_Java/target/
+/PolySnake_Game/PolySnake_Build_Linux/
+/PolySnake_Game/PolySnake_Build_Linux_BurstDebugInformation_DoNotShip/

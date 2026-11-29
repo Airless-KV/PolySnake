@@ -1,0 +1,148 @@
+.root-pane {
+    -fx-background-color: #2d2d30;
+    -fx-font-family: "Minecraft", "DejaVu Sans", sans-serif;
+}
+
+.card-panel {
+    -fx-background-color: #353538;
+    -fx-border-color: #555555;
+    -fx-border-width: 1px;
+}
+
+.preview-box {
+    -fx-background-color: #1e1e20;
+    -fx-border-color: #555555;
+    -fx-border-width: 1px;
+}
+
+.section-header {
+    -fx-text-fill: #007acc;
+    -fx-font-weight: bold;
+}
+
+.primary-button {
+    -fx-background-color: #3f3f46;
+    -fx-text-fill: #ffffff;
+    -fx-border-color: #787878;
+    -fx-border-width: 1px;
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+    -fx-cursor: hand;
+}
+
+.primary-button:hover {
+    -fx-background-color: #55555a;
+}
+
+.secondary-button {
+    -fx-background-color: #2d2d30;
+    -fx-text-fill: #c8c8c8;
+    -fx-border-color: #555555;
+    -fx-border-width: 1px;
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+    -fx-cursor: hand;
+}
+
+.secondary-button:hover {
+    -fx-background-color: #3f3f46;
+}
+
+.dark-select-btn {
+    -fx-background-color: #353538;
+    -fx-text-fill: #ffffff;
+    -fx-border-color: #555555;
+    -fx-border-width: 1px;
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+    -fx-padding: 4 10 4 10;
+    -fx-cursor: hand;
+}
+
+.dark-select-btn:hover {
+    -fx-background-color: #3f3f46;
+    -fx-border-color: #787878;
+}
+
+.dark-select-popup {
+    -fx-background-color: #28282b;
+    -fx-border-color: #787878;
+    -fx-border-width: 1px;
+}
+
+.dark-select-option {
+    -fx-background-color: transparent;
+    -fx-text-fill: #e8e8e8;
+    -fx-background-radius: 0;
+    -fx-padding: 6 10 6 10;
+    -fx-alignment: CENTER_LEFT;
+    -fx-cursor: hand;
+}
+
+.dark-select-option:hover {
+    -fx-background-color: #3f3f46;
+    -fx-text-fill: #ffffff;
+}
+
+.dark-select-option-selected {
+    -fx-background-color: #007acc;
+    -fx-text-fill: #ffffff;
+}
+
+.dark-input {
+    -fx-control-inner-background: #353538;
+    -fx-background-color: #353538;
+    -fx-text-fill: #ffffff;
+    -fx-text-inner-color: #ffffff;
+    -fx-highlight-fill: #007acc;
+    -fx-highlight-text-fill: #ffffff;
+    -fx-prompt-text-fill: #999999;
+    -fx-border-color: #555555;
+    -fx-border-width: 1px;
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+}
+
+.dark-input:focused {
+    -fx-border-color: #007acc;
+}
+
+.check-box {
+    -fx-text-fill: #ffffff;
+    -fx-cursor: hand;
+}
+
+.check-box .box {
+    -fx-background-color: #353538;
+    -fx-border-color: #787878;
+    -fx-border-radius: 0;
+    -fx-background-radius: 0;
+}
+
+.check-box:selected .mark {
+    -fx-background-color: #ffffff;
+}
+
+.slider {
+    -fx-cursor: hand;
+}
+
+.slider .track {
+    -fx-background-color: #202024;
+    -fx-pref-height: 6px;
+}
+
+.slider .thumb {
+    -fx-background-color: #007acc;
+    -fx-background-radius: 0;
+    -fx-pref-width: 12px;
+    -fx-pref-height: 20px;
+}
+
+.slider:disabled {
+    -fx-opacity: 0.45;
+}
+
+.separator-line {
+    -fx-background-color: #555555;
+}

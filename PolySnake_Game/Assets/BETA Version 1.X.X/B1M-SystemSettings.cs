@@ -18,8 +18,26 @@ public class SystemSettings
 
     public static string GetSettingsPath()
     {
-        string docsPath = System.Environment.GetFolderPath(System.Environment.SpecialFolder.MyDocuments);
-        return Path.Combine(docsPath, "SnakeSystemSettings.json");
+        return PolySnakePaths.GetFilePath("SnakeSystemSettings.json");
+    }
+
+    public void ApplyDisplayAndFps(bool forceResolution = false)
+    {
+        if (!string.IsNullOrEmpty(Resolution))
+        {
+            string[] resParts = Resolution.Split('x');
+            if (resParts.Length == 2 && int.TryParse(resParts[0], out int w) && int.TryParse(resParts[1], out int h))
+            {
+                FullScreenMode targetMode = Fullscreen ? FullScreenMode.ExclusiveFullScreen : FullScreenMode.Windowed;
+                if (forceResolution || Screen.width != w || Screen.height != h || Screen.fullScreenMode != targetMode)
+                {
+                    Screen.SetResolution(w, h, targetMode);
+                }
+            }
+        }
+
+        QualitySettings.vSyncCount = 0;
+        Application.targetFrameRate = FrameRateLimit;
     }
 
     public static SystemSettings Load()

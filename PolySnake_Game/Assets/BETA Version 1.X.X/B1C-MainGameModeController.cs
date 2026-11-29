@@ -101,13 +101,15 @@ public class MainGameModeController : MonoBehaviour
             Reason = reason
         };
 
-        // Write results to a JSON file in the user's Documents folder for the Launcher to read
-        string docsPath = System.Environment.GetFolderPath(System.Environment.SpecialFolder.MyDocuments);
-        string filePath = Path.Combine(docsPath, "SnakeGameResults.json");
+        // Write results to a JSON file in the shared PolySnake data folder for the Launcher to read
+        string filePath = PolySnakePaths.GetFilePath("SnakeGameResults.json");
         
         string jsonText = JsonUtility.ToJson(results);
         File.WriteAllText(filePath, jsonText);
 
         Debug.Log($"Game Over! Reason: {reason}. Score: {results.FinalScore}. Saved to {filePath}");
+
+        Time.timeScale = 1f;
+        Application.Quit();
     }
 }

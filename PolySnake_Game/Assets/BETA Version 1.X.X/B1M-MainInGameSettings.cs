@@ -104,8 +104,12 @@ public class MainInGameSettings : MonoBehaviour
         }
         else
         {
-            // Resume game simulation and commit settings
-            Time.timeScale = 1f;
+            // Resume simulation unless the match has already ended, then commit settings
+            bool isMatchOver = MainGameModeController.Instance != null && MainGameModeController.Instance.IsGameEnded;
+            if (!isMatchOver)
+            {
+                Time.timeScale = 1f;
+            }
             SaveAndApplySettings();
         }
     }
@@ -143,32 +147,21 @@ public class MainInGameSettings : MonoBehaviour
 
     private void ApplyEngineSettings()
     {
-        // 1. Update resolution and fullscreen modes
-        string[] resParts = resolutions[selectedResIndex].Split('x');
-        if (resParts.Length == 2 && int.TryParse(resParts[0], out int w) && int.TryParse(resParts[1], out int h))
-        {
-            Screen.SetResolution(w, h, fullscreen);
-        }
+        if (settings == null) settings = new SystemSettings();
+        SyncStateToSettingsObject();
+        settings.ApplyDisplayAndFps();
+        ApplyAudioSettings();
+    }
 
-        // 2. Apply FPS frame rate cap limits
-        int fpsVal = fpsLimits[selectedFpsIndex] switch
-        {
-            "30 FPS" => 30,
-            "60 FPS" => 60,
-            "120 FPS" => 120,
-            "144 FPS" => 144,
-            _ => -1
-        };
-        Application.targetFrameRate = fpsVal;
-
-        // 3. Apply volume changes to the sound manager
+    private void ApplyAudioSettings()
+    {
         if (MainSoundManager.Instance != null)
         {
             MainSoundManager.Instance.SetVolumes(masterVol, musicVol, sfxVol);
         }
     }
 
-    private void SaveAndApplySettings()
+    private void SyncStateToSettingsObject()
     {
         settings.Resolution = resolutions[selectedResIndex];
         settings.FrameRateLimit = fpsLimits[selectedFpsIndex] switch
@@ -183,9 +176,15 @@ public class MainInGameSettings : MonoBehaviour
         settings.MusicVolume = musicVol;
         settings.SFXVolume = sfxVol;
         settings.Fullscreen = fullscreen;
+    }
 
+    private void SaveAndApplySettings()
+    {
+        if (settings == null) settings = new SystemSettings();
+        SyncStateToSettingsObject();
         settings.Save();
-        ApplyEngineSettings();
+        settings.ApplyDisplayAndFps();
+        ApplyAudioSettings();
     }
 
     private void InitGUIAssets()
@@ -239,8 +238,11 @@ public class MainInGameSettings : MonoBehaviour
             btnStyle.fontSize = 14;
             btnStyle.fontStyle = FontStyle.Bold;
             btnStyle.normal.textColor = Color.white;
+            btnStyle.hover.textColor = Color.white;
+            btnStyle.active.textColor = Color.white;
             btnStyle.normal.background = buttonNormalTex;
             btnStyle.hover.background = buttonHoverTex;
+            btnStyle.active.background = buttonHoverTex;
             btnStyle.alignment = TextAnchor.MiddleCenter;
 
             cycleBtnStyle = new GUIStyle(btnStyle);
@@ -331,33 +333,33 @@ public class MainInGameSettings : MonoBehaviour
         // Master Volume slider control
         GUI.Label(new Rect(px, py, 150f, 20f), "Master Volume", labelStyle);
         float newMaster = GUI.HorizontalSlider(new Rect(px + 180f, py + 5f, 200f, 20f), masterVol, 0f, 1f);
-        GUI.Label(new Rect(px + 390f, py, 50f, 20f), $"{(int)(masterVol * 100)}%", valStyle);
-        if (newMaster != masterVol)
+        GUI.Label(new Rect(px + 390f, py, 50f, 20f), $"{Mathf.RoundToInt(masterVol * 100f)}%", valStyle);
+        if (!Mathf.Approximately(newMaster, masterVol))
         {
             masterVol = newMaster;
-            ApplyEngineSettings();
+            ApplyAudioSettings();
         }
         py += 35f;
 
         // Music / BGM Volume slider control
         GUI.Label(new Rect(px, py, 150f, 20f), "Music / BGM Volume", labelStyle);
         float newMusic = GUI.HorizontalSlider(new Rect(px + 180f, py + 5f, 200f, 20f), musicVol, 0f, 1f);
-        GUI.Label(new Rect(px + 390f, py, 50f, 20f), $"{(int)(musicVol * 100)}%", valStyle);
-        if (newMusic != musicVol)
+        GUI.Label(new Rect(px + 390f, py, 50f, 20f), $"{Mathf.RoundToInt(musicVol * 100f)}%", valStyle);
+        if (!Mathf.Approximately(newMusic, musicVol))
         {
             musicVol = newMusic;
-            ApplyEngineSettings();
+            ApplyAudioSettings();
         }
         py += 35f;
 
         // SFX Volume slider control
         GUI.Label(new Rect(px, py, 150f, 20f), "SFX Volume", labelStyle);
         float newSFX = GUI.HorizontalSlider(new Rect(px + 180f, py + 5f, 200f, 20f), sfxVol, 0f, 1f);
-        GUI.Label(new Rect(px + 390f, py, 50f, 20f), $"{(int)(sfxVol * 100)}%", valStyle);
-        if (newSFX != sfxVol)
+        GUI.Label(new Rect(px + 390f, py, 50f, 20f), $"{Mathf.RoundToInt(sfxVol * 100f)}%", valStyle);
+        if (!Mathf.Approximately(newSFX, sfxVol))
         {
             sfxVol = newSFX;
-            ApplyEngineSettings();
+            ApplyAudioSettings();
         }
         py += 60f;
 
@@ -366,14 +368,13 @@ public class MainInGameSettings : MonoBehaviour
         float btnH = 40f;
         
         // Save & Close button
-        if (GUI.Button(new Rect(boxX + 40f, py, btnW, btnH), "✔  SAVE & RESUME", btnStyle))
+        if (GUI.Button(new Rect(boxX + 40f, py, btnW, btnH), "SAVE & RESUME", btnStyle))
         {
-            SaveAndApplySettings();
             ToggleMenu();
         }
 
         // Quit to Launcher execution
-        if (GUI.Button(new Rect(boxX + boxW - 240f, py, btnW, btnH), "✖  QUIT GAME", btnStyle))
+        if (GUI.Button(new Rect(boxX + boxW - 240f, py, btnW, btnH), "QUIT GAME", btnStyle))
         {
             SaveAndApplySettings();
             Time.timeScale = 1f;

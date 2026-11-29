@@ -107,7 +107,9 @@ public class MainSurfaceGravityHandler : MonoBehaviour
             Vector3 recoveryDirection = Vector3.down; // Default for flat maps
             
             // For curved planet shapes, recovery direction is inwards towards the origin center (0,0,0)
-            if (MainGameBootManager.CurrentMapName.Contains("Sphere") || MainGameBootManager.CurrentMapName.Contains("Cube"))
+            if (MainGameBootManager.CurrentMapName.Contains("Sphere") ||
+                MainGameBootManager.CurrentMapName.Contains("Cube") ||
+                MainGameBootManager.CurrentMapName.Contains("Capsule"))
             {
                 recoveryDirection = (Vector3.zero - transform.position).normalized;
             }

@@ -10,9 +10,9 @@
 
 <p align="center">
   <a href="https://unity.com/"><img src="https://img.shields.io/badge/Unity-6%20(6000.4.3f1)-000000?style=for-the-badge&logo=unity&logoColor=white" alt="Unity 6"></a>
-  <a href="https://dotnet.microsoft.com/"><img src="https://img.shields.io/badge/.NET-9.0%20WinForms-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt=".NET 9.0 WinForms"></a>
+  <a href="https://dotnet.microsoft.com/"><img src="https://img.shields.io/badge/WinForms-.NET%209.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt=".NET 9.0 WinForms"></a>
   <a href="https://openjfx.io/"><img src="https://img.shields.io/badge/Java-21%20JavaFX-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java 21 JavaFX"></a>
-  <a href="https://learn.microsoft.com/dotnet/csharp/"><img src="https://img.shields.io/badge/Language-C%23-239120?style=for-the-badge&logo=csharp&logoColor=white" alt="C#"></a>
+  <a href="https://learn.microsoft.com/dotnet/csharp/"><img src="https://img.shields.io/badge/Languages-C%23%20%26%20Java-239120?style=for-the-badge&logo=csharp&logoColor=white" alt="C# & Java"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge" alt="License: MIT"></a>
 </p>
 

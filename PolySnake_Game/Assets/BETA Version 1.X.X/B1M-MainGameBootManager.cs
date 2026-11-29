@@ -12,7 +12,7 @@ public static class MainGameBootManager
     // Global static fields holding game session parameters
     public static string CurrentMapName = "TM1_MainTestScene";
     public static float CurrentMapSize = 200f;
-    public static string CurrentGameMode = "TimeLimit";
+    public static string CurrentGameMode = "Time Limit";
     public static float TimeLimit = 120f;
     public static int TargetSize = 50;
     public static bool IsEndurance = false;
@@ -44,16 +44,10 @@ public static class MainGameBootManager
 
         // Load and apply system video/display settings at boot
         SystemSettings sysSettings = SystemSettings.Load();
-        string[] resParts = sysSettings.Resolution.Split('x');
-        if (resParts.Length == 2 && int.TryParse(resParts[0], out int w) && int.TryParse(resParts[1], out int h))
-        {
-            Screen.SetResolution(w, h, sysSettings.Fullscreen);
-        }
-        Application.targetFrameRate = sysSettings.FrameRateLimit;
+        sysSettings.ApplyDisplayAndFps(true);
 
-        // Resolve game configuration path from documents directory
-        string docsPath = System.Environment.GetFolderPath(System.Environment.SpecialFolder.MyDocuments);
-        string filePath = Path.Combine(docsPath, "SnakeGameSettings.json");
+        // Resolve game configuration path via cross-platform data directory helper
+        string filePath = PolySnakePaths.GetFilePath("SnakeGameSettings.json");
 
         if (File.Exists(filePath))
         {
@@ -183,42 +177,40 @@ public static class MainGameBootManager
 
     private static void RepositionPlayer(MainApple appleScript)
     {
+        GameObject player = GameObject.FindGameObjectWithTag("snakeHead_Player");
+        if (player == null)
+        {
+            Debug.LogWarning("Could not find the player to reposition (looking for tag 'snakeHead_Player').");
+            return;
+        }
+
+        MainPlayerInputHandler inputHandler = player.GetComponent<MainPlayerInputHandler>();
+        if (inputHandler != null)
+        {
+            inputHandler.moveSpeed = PlayerSpeed;
+            Debug.Log($"Applied Player Speed: {PlayerSpeed}");
+        }
+
         if (appleScript == null || appleScript.geometryCenter == null) return;
 
-        GameObject player = GameObject.FindGameObjectWithTag("snakeHead_Player");
-        if (player != null)
+        // Calculate start coordinates directly overhead and project down to find planet surface
+        Vector3 startPos = appleScript.geometryCenter.position + (Vector3.up * CurrentMapSize * 2f);
+        Vector3 direction = -Vector3.up;
+
+        RaycastHit hit;
+        if (Physics.Raycast(startPos, direction, out hit, CurrentMapSize * 4f, appleScript.groundLayer))
         {
-            // Calculate start coordinates directly overhead and project down to find planet surface
-            Vector3 startPos = appleScript.geometryCenter.position + (Vector3.up * CurrentMapSize * 2f);
-            Vector3 direction = -Vector3.up;
-
-            RaycastHit hit;
-            if (Physics.Raycast(startPos, direction, out hit, CurrentMapSize * 4f, appleScript.groundLayer))
-            {
-                float verticalOffset = 0.6f;
-                player.transform.position = hit.point + (hit.normal * verticalOffset);
-                
-                // Align player UP normal with surface normal
-                player.transform.up = hit.normal;
-
-                // Pass player speed configurations
-                MainPlayerInputHandler inputHandler = player.GetComponent<MainPlayerInputHandler>();
-                if (inputHandler != null)
-                {
-                    inputHandler.moveSpeed = PlayerSpeed;
-                    Debug.Log($"Applied Player Speed: {PlayerSpeed}");
-                }
-                
-                Debug.Log("Successfully repositioned Player to the new planet surface!");
-            }
-            else
-            {
-                Debug.LogWarning("RepositionPlayer failed: Raycast could not find the ground layer.");
-            }
+            float verticalOffset = 0.6f;
+            player.transform.position = hit.point + (hit.normal * verticalOffset);
+            
+            // Align player UP normal with surface normal
+            player.transform.up = hit.normal;
+            
+            Debug.Log("Successfully repositioned Player to the new planet surface!");
         }
         else
         {
-            Debug.LogWarning("Could not find the player to reposition (looking for tag 'snakeHead_Player').");
+            Debug.LogWarning("RepositionPlayer failed: Raycast could not find the ground layer.");
         }
     }
 }

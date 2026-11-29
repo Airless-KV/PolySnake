@@ -51,7 +51,9 @@ public class MainSoundManager : MonoBehaviour
                 trackPath = "Music/HardMusic";
                 break;
             case "Custom":
-                trackPath = "Music/CustomMusic";
+                trackPath = MainGameBootManager.PlayerSpeed <= 7f
+                    ? "Music/EasyMusic"
+                    : (MainGameBootManager.PlayerSpeed >= 17f ? "Music/HardMusic" : "Music/NormalMusic");
                 break;
             case "Normal":
             default:
