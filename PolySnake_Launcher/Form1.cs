@@ -241,15 +241,23 @@ namespace PolySnake_Launcher
                 string filePath = Path.Combine(docsPath, "SnakeGameSettings.json");
                 File.WriteAllText(filePath, jsonString);
 
-                // Run Unity game binary
-                string gamePath = @"C:\Users\Kahrd\PolySnake\PolySnake_Game\PolySnake_Build\PolySnake.exe";
-                if (File.Exists(gamePath))
+                // Run Unity game binary resolved relative to launcher or repository root
+                string? gamePath = PathResolver.FindExistingFile(
+                    "PolySnake.exe",
+                    Path.Combine("PolySnake_Build", "PolySnake.exe"),
+                    Path.Combine("PolySnake_Game", "PolySnake_Build", "PolySnake.exe"));
+                if (gamePath != null)
                 {
-                    Process.Start(gamePath);
+                    Process.Start(new ProcessStartInfo
+                    {
+                        FileName = gamePath,
+                        WorkingDirectory = Path.GetDirectoryName(gamePath) ?? AppDomain.CurrentDomain.BaseDirectory,
+                        UseShellExecute = true
+                    });
                 }
                 else
                 {
-                    MessageBox.Show("Settings saved successfully to My Documents!\n\nTo actually launch the game from here, build your Unity project and update the path in Form1.cs.", "Success");
+                    MessageBox.Show("Settings saved successfully to My Documents!\n\nCould not find PolySnake.exe. Build the Unity project into PolySnake_Game\\PolySnake_Build\\PolySnake.exe or place the launcher beside PolySnake.exe.", "Success");
                 }
             }
             catch (Exception ex)
